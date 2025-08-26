@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Navbar } from '../Navbar.jsx';
 import { TekarshFooter } from '../components/TekarshFooter.jsx';
-import { AuroraBackground } from '../components/ui/aurora-background.jsx';
+
 import { Mail, MapPin, ArrowRight } from 'lucide-react';
 
 export const Contacts = () => {
@@ -29,8 +29,8 @@ export const Contacts = () => {
 			</div>
 
 			{/* Hero */}
-			<section className="pt-[85px]">
-				<AuroraBackground className="py-20 sm:py-24 lg:py-32">
+			<section className="pt-[85px] bg-gradient-to-br from-gray-50 via-white to-green-50">
+				<div className="py-20 sm:py-24 lg:py-32">
 					<div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
 						<h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fade-in-up">
 							We’ve got a great feeling about this
@@ -48,7 +48,7 @@ export const Contacts = () => {
 							</a>
 						</div>
 					</div>
-				</AuroraBackground>
+				</div>
 			</section>
 
 			{/* Contact Info */}
