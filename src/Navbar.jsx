@@ -10,7 +10,6 @@ export const Navbar = ({ onMenuClick }) => {
     { label: "Home", isActive: true },
     { label: "About", isActive: false },
     { label: "Services", isActive: false },
-    { label: "Contacts", isActive: false },
     { label: "Career", isActive: false },
   ]);
 
@@ -61,7 +60,6 @@ export const Navbar = ({ onMenuClick }) => {
             location.pathname === '/client-services' ||
             location.pathname === '/data-processing'
           )) ||
-          (item.label === "Contacts" && location.pathname === "/contacts") ||
           (item.label === "Career" && location.pathname === "/career")
       }))
     );
@@ -95,8 +93,6 @@ export const Navbar = ({ onMenuClick }) => {
       navigate('/');
     } else if (label === "About") {
       navigate('/about');
-    } else if (label === "Contacts") {
-      navigate('/contacts');
     } else if (label === "Career") {
       navigate('/career');
     } else {
@@ -123,42 +119,30 @@ export const Navbar = ({ onMenuClick }) => {
   return (
     <header className="fixed top-0 left-0 w-full h-[85px] z-50 bg-neutral-100 shadow-md">
       <div className="max-w-[1600px] mx-auto relative flex items-center h-full px-4 sm:px-6 lg:px-8">
-          {/* Logo */}
-          <img
-            className="w-[150px] sm:w-[180px] lg:w-[200px] h-[60px] sm:h-[70px] lg:h-[85px] object-cover cursor-pointer"
-            alt="Tekarsh Logo"
-            src="logo.png"
-            onClick={() => navigate('/')}
-          />
+        {/* Logo */}
+        <img
+          className="w-[150px] sm:w-[180px] lg:w-[200px] h-[60px] sm:h-[70px] lg:h-[85px] object-cover cursor-pointer"
+          alt="Tekarsh Logo"
+          src="logo.png"
+          onClick={() => navigate('/')}
+        />
 
         {/* Desktop Navigation - Absolutely Centered */}
         <nav className="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
           <ul className="flex items-center gap-6 xl:gap-8">
             {menuItems.map((item, index) => (
               <li key={index} className="relative" ref={item.label === "Services" ? dropdownRef : null}>
-                {item.isActive ? (
-                  <button
-                    className="h-11 px-4 xl:px-6 rounded-[42px] bg-black hover:bg-black/90 transition flex items-center gap-1 min-h-[44px]"
-                    onClick={() => handleClick(item.label)}
-                  >
-                    <span className="font-medium text-[#249d58] text-lg xl:text-xl">
-                      {item.label}
-                    </span>
-                    {item.label === "Services" && (
-                      <ChevronDown className={`w-4 h-4 text-[#249d58] transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-                    )}
-                  </button>
-                ) : (
-                  <button
-                    className="font-medium text-black text-lg xl:text-xl cursor-pointer hover:text-[#2aa45f] transition flex items-center gap-1 min-h-[44px] px-2"
-                    onClick={() => handleClick(item.label)}
-                  >
-                    {item.label}
-                    {item.label === "Services" && (
-                      <ChevronDown className={`w-4 h-4 text-black transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-                    )}
-                  </button>
-                )}
+                <button
+                  className={`font-medium text-lg xl:text-xl cursor-pointer hover:text-[#2aa45f] transition flex items-center gap-1 min-h-[44px] px-2 ${item.isActive ? 'text-[#249d58]' : 'text-black'
+                    }`}
+                  onClick={() => handleClick(item.label)}
+                >
+                  {item.label}
+                  {item.label === "Services" && (
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''} ${item.isActive ? 'text-[#249d58]' : 'text-black'
+                      }`} />
+                  )}
+                </button>
 
                 {/* Desktop Dropdown Menu for Services */}
                 {item.label === "Services" && isDropdownOpen && (
@@ -189,19 +173,29 @@ export const Navbar = ({ onMenuClick }) => {
           </ul>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Contact Us Button - Desktop */}
+        <div className="hidden lg:block ml-auto">
           <button
-            className="lg:hidden ml-auto p-2 rounded-lg hover:bg-neutral-400 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
-            onClick={toggleMobileMenu}
-            aria-label="Toggle mobile menu"
+            onClick={() => navigate('/contacts')}
+            className="bg-gradient-to-r from-[#AFE1AF] to-[#50C878] hover:from-[#9DD99D] hover:to-[#45B56D] text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 min-h-[44px]"
           >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-black" />
-            ) : (
-              <Menu className="w-6 h-6 text-black" />
-            )}
+            Contact Us
           </button>
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="lg:hidden ml-auto p-2 rounded-lg hover:bg-neutral-400 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+          onClick={toggleMobileMenu}
+          aria-label="Toggle mobile menu"
+        >
+          {isMobileMenuOpen ? (
+            <X className="w-6 h-6 text-black" />
+          ) : (
+            <Menu className="w-6 h-6 text-black" />
+          )}
+        </button>
+      </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
@@ -216,14 +210,13 @@ export const Navbar = ({ onMenuClick }) => {
                   {item.label === "Services" ? (
                     <div>
                       <button
-                        className={`w-full flex items-center justify-between px-6 py-3 text-left transition min-h-[44px] ${item.isActive
-                            ? 'bg-black text-[#249d58] font-medium'
-                            : 'text-black hover:bg-neutral-400 font-medium'
+                        className={`w-full flex items-center justify-between px-6 py-3 text-left transition min-h-[44px] hover:bg-neutral-400 font-medium ${item.isActive ? 'text-[#249d58]' : 'text-black'
                           }`}
                         onClick={() => setIsMobileDropdownOpen(!isMobileDropdownOpen)}
                       >
                         <span className="text-lg">{item.label}</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isMobileDropdownOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isMobileDropdownOpen ? 'rotate-180' : ''} ${item.isActive ? 'text-[#249d58]' : 'text-black'
+                          }`} />
                       </button>
 
                       {/* Mobile Services Submenu */}
@@ -251,9 +244,7 @@ export const Navbar = ({ onMenuClick }) => {
                     </div>
                   ) : (
                     <button
-                      className={`w-full text-left px-6 py-3 transition min-h-[44px] ${item.isActive
-                          ? 'bg-black text-[#249d58] font-medium'
-                          : 'text-black hover:bg-neutral-400 font-medium'
+                      className={`w-full text-left px-6 py-3 transition min-h-[44px] hover:bg-neutral-400 font-medium ${item.isActive ? 'text-[#249d58]' : 'text-black'
                         }`}
                       onClick={() => handleClick(item.label)}
                     >
@@ -263,6 +254,19 @@ export const Navbar = ({ onMenuClick }) => {
                 </li>
               ))}
             </ul>
+
+            {/* Contact Us Button - Mobile */}
+            <div className="px-6 py-4 border-t border-neutral-400">
+              <button
+                onClick={() => {
+                  navigate('/contacts');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="w-full bg-gradient-to-r from-[#AFE1AF] to-[#50C878] hover:from-[#9DD99D] hover:to-[#45B56D] text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 min-h-[44px]"
+              >
+                Contact Us
+              </button>
+            </div>
           </nav>
         </div>
       )}

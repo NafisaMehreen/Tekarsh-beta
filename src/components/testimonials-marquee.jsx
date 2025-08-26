@@ -94,7 +94,7 @@ export const TestimonialsMarquee = () => {
               <Quote className="w-8 h-8 text-green-600" />
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Client Success: <span className="text-green-700">Hear From Our Partners</span>
+              Client Success: <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">Hear From Our Partners</span>
             </h2>
           </div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">

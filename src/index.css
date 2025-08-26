@@ -119,6 +119,46 @@
   animation: marquee-reverse-slow 60s linear infinite;
 }
 
+/* BrainStation-23 Style Tech Stack Animations */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scroll-left-slow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 40s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 35s linear infinite;
+}
+
+.animate-scroll-left-slow {
+  animation: scroll-left-slow 50s linear infinite;
+}
+
 /* Circular motion animation */
 @keyframes circular-motion {
   0% {
@@ -131,6 +171,21 @@
 
 .animate-circular-motion {
   animation: circular-motion 30s linear infinite;
+}
+
+/* Grid movement animation */
+@keyframes grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* Gradient radial utility */
+.bg-gradient-radial {
+  background: radial-gradient(circle, var(--tw-gradient-stops));
 }
 
 /* Aurora Background Animation */

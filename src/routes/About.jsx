@@ -1,14 +1,18 @@
 import React from 'react';
 import { Navbar } from '../Navbar.jsx';
 import { TekarshFooter } from '../components/TekarshFooter.jsx';
-import { AuroraBackground } from '../components/ui/aurora-background.jsx';
+import { useNavigate } from 'react-router-dom';
+
 import {
-  Users, Code, Database, Shield, Target, Award, 
-  TrendingUp, Globe, CheckCircle
+  Users, Code, Database, Shield, Award, Globe, CheckCircle,
+  ArrowRight, Heart, Lightbulb, Star, Building, MapPin,
+  Calendar, Trophy, Briefcase, Target, Zap, Eye, Rocket
 } from 'lucide-react';
-import { TestimonialsMarquee } from '../components/testimonials-marquee.jsx';
+
 
 export const About = () => {
+  const navigate = useNavigate();
+
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
@@ -17,194 +21,219 @@ export const About = () => {
   };
 
   const stats = [
-    { number: "92.7%", label: "Employee Retention" },
-    { number: "10+", label: "Years of Excellence" },
-    { number: "378", label: "Team Members" },
-    { number: "Zero", label: "Critical Bugs in Production" }
+    { number: "378+", label: "Team Members", icon: Users },
+    { number: "10+", label: "Years Experience", icon: Award },
+    { number: "50+", label: "Projects Delivered", icon: Trophy },
+    { number: "92.7%", label: "Client Retention", icon: Star }
   ];
 
-  const whyPartnerReasons = [
+  const services = [
     {
-      icon: Award,
-      title: "Proven Expertise",
-      description: "Deep domain knowledge, delivering complex projects with precision.",
-      color: "bg-blue-500"
-    },
-    {
-      icon: Users,
-      title: "Stable, Scalable Team",
-      description: "Exceptional 92.7%+ retention over 10 years ensures continuity and efficiency.",
-      color: "bg-green-500"
+      icon: Code,
+      title: "Software Development",
+      description: "Custom software solutions built with cutting-edge technologies and industry best practices.",
+      features: ["Full-stack Development", "Mobile Applications", "Cloud Solutions", "API Development"]
     },
     {
       icon: Shield,
-      title: "Uncompromising Quality",
-      description: "Zero critical bugs in production—our standard, not an aspiration.",
-      color: "bg-red-500"
-    },
-    {
-      icon: Target,
-      title: "Transparent Agile Delivery",
-      description: "Full visibility, continuous collaboration, predictable outcomes.",
-      color: "bg-purple-500"
-    },
-    {
-      icon: Globe,
-      title: "Strategic Partnership",
-      description: "We become an extension of your team, from concept to production.",
-      color: "bg-teal-500"
-    },
-    {
-      icon: TrendingUp,
-      title: "Value-Driven Engagement",
-      description: "Optimized investment, exceptional quality, significant ROI.",
-      color: "bg-orange-500"
-    },
-    {
-      icon: CheckCircle,
-      title: "Seamless Collaboration",
-      description: "Strong communication, real-time engagement, shared success.",
-      color: "bg-indigo-500"
-    }
-  ];
-
-  const coreTeam = [
-    {
-      icon: Code,
-      title: "Elite Developers",
-      subtitle: "Engineers in Dhaka",
-      description: "Our development team consists of rigorously screened elite engineers based in Dhaka, Bangladesh. Each developer undergoes a comprehensive vetting process that evaluates not only their technical skills but also their problem-solving abilities, communication skills, and cultural fit. We maintain the highest standards in recruitment, ensuring that only the top 5% of candidates join our development team.",
-      highlights: [
-        "Rigorous 5-stage screening process",
-        "Expertise in 15+ programming languages",
-        "Average 7+ years of experience",
-        "Continuous learning and certification programs",
-        "Agile and DevOps methodologies"
-      ],
-      color: "from-blue-50 to-blue-100",
-      iconColor: "bg-blue-500"
+      title: "Quality Assurance",
+      description: "Comprehensive testing services ensuring your software meets the highest quality standards.",
+      features: ["Automated Testing", "Manual Testing", "Performance Testing", "Security Testing"]
     },
     {
       icon: Database,
-      title: "BPO Data Analysts",
-      subtitle: "Dedicated Professionals",
-      description: "Our Business Process Outsourcing team comprises 318 dedicated data analysts who ensure high-quality service delivery across all client engagements. These professionals specialize in data processing, analysis, and management, providing critical back-office support that enables our clients to focus on their core business objectives.",
-      highlights: [
-        "318 dedicated data analysts",
-        "99.9% accuracy in data processing",
-        "24/7 operational coverage",
-        "Specialized in multiple industries",
-        "Advanced data security protocols"
-      ],
-      color: "from-green-50 to-green-100",
-      iconColor: "bg-green-500"
-    },
+      title: "Data Services",
+      description: "Professional data processing and analysis services to support your business operations.",
+      features: ["Data Processing", "Business Intelligence", "Data Migration", "Analytics"]
+    }
+  ];
+
+  const values = [
     {
-      icon: Shield,
-      title: "Quality Assurance Engineers",
-      subtitle: "Relentless QA Team",
-      description: "Our QA team of 26 engineers is relentless in their pursuit of software integrity. They guarantee that every piece of code meets the highest quality standards before it reaches production. With a track record of zero critical bugs in production, our QA team employs both automated and manual testing methodologies to ensure comprehensive coverage.",
-      highlights: [
-        "26 dedicated QA engineers",
-        "Zero critical bugs in production",
-        "Automated and manual testing expertise",
-        "Performance and security testing",
-        "Continuous integration and deployment"
-      ],
-      color: "from-red-50 to-red-100",
-      iconColor: "bg-red-500"
+      icon: Eye,
+      title: "Our Vision",
+      description: "To be the leading software development partner that transforms businesses through innovative technology solutions and exceptional service delivery."
     },
     {
       icon: Target,
-      title: "Lean Leadership",
-      subtitle: "Cultivating Excellence",
-      description: "Our leadership team focuses on cultivating top talent and fostering seamless global team unity. With a lean management structure, we ensure quick decision-making, clear communication, and efficient project execution. Our leaders are hands-on professionals who understand both technical and business aspects of software development.",
-      highlights: [
-        "Lean management structure",
-        "Quick decision-making process",
-        "Global team coordination",
-        "Technical and business expertise",
-        "Mentorship and growth programs"
-      ],
-      color: "from-purple-50 to-purple-100",
-      iconColor: "bg-purple-500"
+      title: "Our Mission",
+      description: "We exist to help businesses unlock their potential through technology, delivering exceptional software solutions that drive growth and innovation."
+    },
+    {
+      icon: Heart,
+      title: "Our Values",
+      description: "We believe in people-first culture, continuous innovation, uncompromising quality, and building lasting partnerships with our clients worldwide."
+    }
+  ];
+
+  const team = [
+    {
+      name: "Development Team",
+      count: "60+",
+      description: "Elite engineers with 7+ years average experience",
+      icon: Code,
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      name: "Quality Assurance",
+      count: "26",
+      description: "Dedicated QA professionals ensuring zero critical bugs",
+      icon: Shield,
+      color: "from-green-500 to-green-600"
+    },
+    {
+      name: "Data Analytics",
+      count: "318",
+      description: "BPO specialists providing 24/7 data processing services",
+      icon: Database,
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      name: "Leadership",
+      count: "12",
+      description: "Experienced leaders guiding innovation and growth",
+      icon: Users,
+      color: "from-orange-500 to-orange-600"
     }
   ];
 
   return (
-    <div className="font-sans text-gray-900 scroll-smooth bg-neutral-100 min-h-screen">
+    <div className="font-sans text-gray-900 scroll-smooth bg-white min-h-screen">
       {/* Navigation */}
       <div className="fixed top-0 w-full z-50">
         <Navbar onMenuClick={scrollToSection} />
       </div>
 
-      {/* Hero Section */}
-      <section className="pt-[85px]">
-        <AuroraBackground className="py-20 sm:py-24 lg:py-32">
-          <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 text-gray-900 leading-tight animate-fade-in-up">
-              We are <span className="text-green-600">TEKARSH</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              A fully integrated software development company delivering the highest quality custom software, 
-              elite QA, and partner-centric client services.
-            </p>
-            
-            {/* Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              {stats.map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-4xl md:text-5xl font-bold text-green-600 mb-2">{stat.number}</div>
-                  <div className="text-gray-600 font-medium">{stat.label}</div>
+      {/* Hero Section - Ollyo Style */}
+      <section className="pt-[85px] bg-gradient-to-br from-gray-50 to-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-32">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-gray-900 leading-tight">
+                About{' '}
+                <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">
+                  Tekarsh
+                </span>
+              </h1>
+              <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
+                We are a team of passionate developers, designers, and innovators dedicated to transforming
+                your ideas into exceptional digital experiences.
+              </p>
+              <button
+                onClick={() => navigate('/contacts')}
+                className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] hover:from-[#086660] hover:to-[#9DD99D] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 inline-flex items-center"
+              >
+                Let's Work Together
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </button>
+            </div>
+            <div className="relative">
+              <img
+                src="Clients.jpg"
+                alt="Tekarsh Team"
+                className="rounded-2xl shadow-2xl w-full h-96 object-cover"
+              />
+              <div className="absolute -bottom-6 -left-6 bg-white rounded-xl p-6 shadow-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-3 rounded-lg">
+                    <Star className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <div className="font-bold text-gray-900">4.9/5</div>
+                    <div className="text-sm text-gray-600">Client Rating</div>
+                  </div>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
-        </AuroraBackground>
-      </section>
-
-      {/* Mission Statement */}
-      <section className="py-20 px-6 md:px-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
-            Our <span className="text-green-600">Mission</span>
-          </h2>
-          <p className="text-xl text-gray-700 leading-relaxed mb-8">
-            Our team is your team. We effectively break the barriers of an onshore-offshore team model, 
-            every time. We work for you, but most importantly, we'll work with you.
-          </p>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            Agile and ultra responsive, our dedicated staff understands the US market need for a healthy 
-            feedback loop. Our teams are available till noon (EST). And in a world where tech employee 
-            turnover runs rampant, we hire and retain 90% of our top talent.
-          </p>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-20 px-6 md:px-16 bg-white">
-        <div className="max-w-6xl mx-auto">
+      {/* Stats Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {stats.map((stat, index) => {
+              const IconComponent = stat.icon;
+              return (
+                <div key={index} className="text-center p-8 bg-gray-50 rounded-2xl hover:shadow-lg transition-all duration-300">
+                  <div className="flex justify-center mb-4">
+                    <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-4 rounded-xl">
+                      <IconComponent className="w-8 h-8 text-white" />
+                    </div>
+                  </div>
+                  <div className="text-4xl font-bold text-gray-900 mb-2">{stat.number}</div>
+                  <div className="text-gray-600 font-medium">{stat.label}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Vision, Mission, Values */}
+      <section className="py-20 px-6 lg:px-8" style={{ backgroundColor: '#FAF9F6' }}>
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Why Choose <span className="text-green-600">TEKARSH</span>
+              Who We <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">Are</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We deliver exceptional value through proven expertise, stable teams, and uncompromising quality standards.
+              Our foundation is built on clear vision, focused mission, and strong values that guide everything we do.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {whyPartnerReasons.map((reason, index) => {
-              const IconComponent = reason.icon;
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {values.map((value, index) => {
+              const IconComponent = value.icon;
               return (
-                <div key={index} className="text-center p-8 hover:bg-gray-50 rounded-2xl transition-all duration-300 group">
+                <div key={index} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 text-center">
                   <div className="flex justify-center mb-6">
-                    <div className={`${reason.color} p-6 rounded-2xl group-hover:scale-110 transition-transform duration-300`}>
+                    <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-6 rounded-2xl">
                       <IconComponent className="w-10 h-10 text-white" />
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">{reason.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{reason.description}</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{value.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{value.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              What We <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">Do</span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              We offer comprehensive software development services tailored to your business needs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {services.map((service, index) => {
+              const IconComponent = service.icon;
+              return (
+                <div key={index} className="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-all duration-300">
+                  <div className="flex items-center mb-6">
+                    <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-4 rounded-xl mr-4">
+                      <IconComponent className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-900">{service.title}</h3>
+                  </div>
+                  <p className="text-gray-600 leading-relaxed mb-6">{service.description}</p>
+                  <ul className="space-y-2">
+                    {service.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-center">
+                        <CheckCircle className="w-4 h-4 text-green-600 mr-3 flex-shrink-0" />
+                        <span className="text-gray-700 text-sm">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               );
             })}
@@ -213,43 +242,30 @@ export const About = () => {
       </section>
 
       {/* Team Section */}
-      <section className="py-20 px-6 md:px-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-20 px-6 lg:px-8" style={{ backgroundColor: '#FAF9F6' }}>
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Meet Our <span className="text-green-600">Team</span>
+              Our <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">Team</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-4xl mx-auto">
-              Our strength lies in our people. Each team member is carefully selected, continuously trained, 
-              and empowered to deliver excellence in their respective domains.
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Meet the talented professionals who make our success possible.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            {coreTeam.map((team, index) => {
-              const IconComponent = team.icon;
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {team.map((member, index) => {
+              const IconComponent = member.icon;
               return (
-                <div key={index} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                  <div className="flex items-center mb-6">
-                    <div className={`${team.iconColor} p-4 rounded-xl mr-4`}>
-                      <IconComponent className="w-8 h-8 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-gray-900">{team.title}</h3>
-                      <p className="text-green-600 font-medium">{team.subtitle}</p>
+                <div key={index} className="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-all duration-300 group">
+                  <div className="flex justify-center mb-6">
+                    <div className={`bg-gradient-to-r ${member.color} p-6 rounded-2xl group-hover:scale-110 transition-transform duration-300`}>
+                      <IconComponent className="w-10 h-10 text-white" />
                     </div>
                   </div>
-                  <p className="text-gray-600 leading-relaxed mb-6">
-                    {team.description}
-                  </p>
-                  <div className="space-y-2">
-                    {team.highlights.slice(0, 3).map((highlight, highlightIndex) => (
-                      <div key={highlightIndex} className="flex items-center">
-                        <CheckCircle className="w-4 h-4 text-green-600 mr-3 flex-shrink-0" />
-                        <span className="text-gray-700 text-sm">{highlight}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <div className="text-3xl font-bold text-gray-900 mb-2">{member.count}</div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-4">{member.name}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{member.description}</p>
                 </div>
               );
             })}
@@ -257,18 +273,49 @@ export const About = () => {
         </div>
       </section>
 
-      {/* Client Testimonials Section */}
-      <TestimonialsMarquee />
+      {/* Company Info */}
+      <section className="py-20 px-6 lg:px-8 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8">
+            Why Choose <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">Tekarsh</span>
+          </h2>
+          <p className="text-xl text-gray-700 leading-relaxed mb-12">
+            Based in Dhaka, Bangladesh, we serve clients across the globe. Our strategic location allows us to provide
+            cost-effective solutions while maintaining the highest quality standards and building lasting partnerships.
+          </p>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-16 bg-gradient-to-br from-green-900 via-green-800 to-green-700 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20c0-11.046-8.954-20-20-20v20h20z'/%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div className="p-6">
+              <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-4 rounded-xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <MapPin className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Global Presence</h3>
+              <p className="text-gray-600">Serving clients in 15+ countries worldwide</p>
+            </div>
+            <div className="p-6">
+              <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-4 rounded-xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <Calendar className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">24/7 Support</h3>
+              <p className="text-gray-600">Round-the-clock availability for our clients</p>
+            </div>
+            <div className="p-6">
+              <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-4 rounded-xl w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                <Rocket className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Innovation First</h3>
+              <p className="text-gray-600">Cutting-edge solutions for modern challenges</p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => navigate('/contacts')}
+            className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] hover:from-[#086660] hover:to-[#9DD99D] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 transform hover:scale-105 inline-flex items-center"
+          >
+            Start Your Project
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </button>
         </div>
-        
-        
       </section>
 
       {/* Footer */}
