@@ -113,7 +113,7 @@ export const TekarshFooter = () => {
                             {[
                                 { name: 'About Us', href: '/about' },
                                 { name: 'Our Team', href: '/team' },
-                                { name: 'Careers', href: '/careers' },
+                                { name: 'Careers', href: '/career' },
                                 { name: 'Contact', href: '/contacts' },
                             ].map((item, index) => (
                                 <li key={index}>

@@ -8,6 +8,7 @@ import { Qa } from './routes/Qa.jsx'
 import { Dataprocess } from './routes/Dataprocess.jsx'
 import { About } from './routes/About.jsx'
 import { ClientServices } from './routes/ClientServices.jsx'
+import { Career } from './routes/Career.jsx'
 import { ScrollToTop } from './components/ScrollToTop.jsx'
 import { Contacts } from './routes/Contacts.jsx'
 
@@ -22,6 +23,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="/data-processing" element={<Dataprocess />} />
         <Route path="/about" element={<About />} />
         <Route path="/client-services" element={<ClientServices />} />
+        <Route path="/career" element={<Career />} />
         <Route path="/contacts" element={<Contacts />} />
       </Routes>
     </BrowserRouter>

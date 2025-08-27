@@ -3,14 +3,14 @@ import { Navbar } from '../Navbar.jsx';
 import { TekarshFooter } from '../components/TekarshFooter.jsx';
 import { useNavigate } from 'react-router-dom';
 import {
-  FileText, Users, ChefHat, TrendingUp, HeadphonesIcon, Calculator,
-  Database, CheckCircle, Clock, Target, Shield, Zap, ArrowRight,
-  BarChart, FileSpreadsheet, Lightbulb, Layers, Rocket, Award
+  FileText, Users, ChefHat, TrendingUp,
+  Database, CheckCircle, Clock, Target, Shield, ArrowRight,
+  Lightbulb, Layers, Rocket, Award
 } from 'lucide-react';
 
 export const Dataprocess = () => {
   const navigate = useNavigate();
-  
+
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
@@ -46,20 +46,6 @@ export const Dataprocess = () => {
       description: "Driving growth for technology service clients through effective lead generation strategies and back-office support.",
       features: ["Growth Strategies", "Lead Qualification", "Data Mining", "Back-office Support"],
       color: "from-purple-500 to-purple-600"
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "Customer Support",
-      description: "Reliable back-office customer support services ensuring efficient handling of inquiries and enhanced user satisfaction.",
-      features: ["24/7 Support", "Query Resolution", "User Satisfaction", "Multi-channel Support"],
-      color: "from-teal-500 to-teal-600"
-    },
-    {
-      icon: Calculator,
-      title: "QuickBooks Entries",
-      description: "Accurate and timely QuickBooks entries maintaining organized financial records for seamless accounting operations.",
-      features: ["Financial Records", "Accurate Entries", "Data Organization", "Compliance Management"],
-      color: "from-red-500 to-red-600"
     }
   ];
 
@@ -71,7 +57,7 @@ export const Dataprocess = () => {
       icon: Lightbulb
     },
     {
-      step: "02", 
+      step: "02",
       title: "Processing & Validation",
       description: "Our team processes your data using proven methodologies and validates accuracy at every step.",
       icon: Layers
@@ -93,10 +79,14 @@ export const Dataprocess = () => {
   const technologies = [
     { name: "QuickBooks", category: "Accounting" },
     { name: "Excel", category: "Spreadsheet" },
+    { name: "NetSuite", category: "Accounting" },
     { name: "Google Sheets", category: "Cloud" },
     { name: "Salesforce", category: "CRM" },
+    { name: "Toast", category: "POS" },
     { name: "Slack", category: "Communication" },
+    { name: "Square", category: "POS" },
     { name: "Trello", category: "Task Management" },
+    { name: "Shopify", category: "POS" },
   ];
 
   const stats = [
@@ -129,7 +119,7 @@ export const Dataprocess = () => {
                 </span>
               </h1>
               <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed">
-                Streamlined invoice processing, lead generation, menu building, onboarding support, and accurate QuickBooks entries.
+                Streamlined invoice processing, lead generation, menu building, and comprehensive onboarding support for your business operations.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
