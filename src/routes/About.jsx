@@ -1,4 +1,5 @@
 import React from 'react';
+import styled, { keyframes } from 'styled-components';
 import { Navbar } from '../Navbar.jsx';
 import { TekarshFooter } from '../components/TekarshFooter.jsx';
 import { useNavigate } from 'react-router-dom';
@@ -9,6 +10,231 @@ import {
   Calendar, Trophy, Briefcase, Target, Zap, Eye, Rocket
 } from 'lucide-react';
 
+// Styled Components for What We Do Section
+const fadeInUp = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const float = keyframes`
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+`;
+
+const pulse = keyframes`
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+`;
+
+const ServicesSection = styled.section`
+  padding: 5rem 1.5rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(9, 121, 105, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(175, 225, 175, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+`;
+
+const Container = styled.div`
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+`;
+
+const SectionHeader = styled.div`
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: ${fadeInUp} 0.8s ease-out;
+`;
+
+const Title = styled.h2`
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+
+  .gradient-text {
+    background: linear-gradient(135deg, #097969 0%, #AFE1AF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+`;
+
+const Subtitle = styled.p`
+  font-size: 1.25rem;
+  color: #6b7280;
+  max-width: 48rem;
+  margin: 0 auto;
+  line-height: 1.7;
+`;
+
+const ServicesGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+`;
+
+const ServiceCard = styled.div`
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: ${fadeInUp} 0.8s ease-out;
+  animation-delay: ${props => props.delay || '0s'};
+  animation-fill-mode: both;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #097969, #AFE1AF);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+
+  &:hover .service-icon {
+    animation: ${pulse} 1s ease-in-out infinite;
+  }
+
+  &:hover .service-features {
+    transform: translateY(0);
+    opacity: 1;
+  }
+`;
+
+const ServiceHeader = styled.div`
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+`;
+
+const IconWrapper = styled.div`
+  background: linear-gradient(135deg, #097969 0%, #AFE1AF 100%);
+  padding: 1rem;
+  border-radius: 1rem;
+  margin-right: 1rem;
+  box-shadow: 0 8px 25px rgba(9, 121, 105, 0.3);
+  transition: all 0.3s ease;
+`;
+
+const ServiceTitle = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+`;
+
+const ServiceDescription = styled.p`
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+`;
+
+const FeaturesList = styled.ul`
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  transform: translateY(10px);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+`;
+
+const FeatureItem = styled.li`
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .check-icon {
+    color: #10b981;
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+`;
+
+const FloatingElement = styled.div`
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(9, 121, 105, 0.1), rgba(175, 225, 175, 0.1));
+  animation: ${float} 6s ease-in-out infinite;
+  z-index: 0;
+
+  &:nth-child(1) {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  &:nth-child(2) {
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s;
+  }
+
+  &:nth-child(3) {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 4s;
+  }
+`;
 
 export const About = () => {
   const navigate = useNavigate();
@@ -202,44 +428,51 @@ export const About = () => {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="py-20 px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              What We <span className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] bg-clip-text text-transparent">Do</span>
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We offer comprehensive software development services tailored to your business needs.
-            </p>
-          </div>
+      {/* Services Section - Styled Components */}
+      <ServicesSection>
+        <FloatingElement />
+        <FloatingElement />
+        <FloatingElement />
+        
+        <Container>
+          <SectionHeader>
+            <Title>
+              What We <span className="gradient-text">Do</span>
+            </Title>
+            <Subtitle>
+              We offer comprehensive software development services tailored to your business needs, 
+              combining innovation with reliability to deliver exceptional results.
+            </Subtitle>
+          </SectionHeader>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <ServicesGrid>
             {services.map((service, index) => {
               const IconComponent = service.icon;
               return (
-                <div key={index} className="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition-all duration-300">
-                  <div className="flex items-center mb-6">
-                    <div className="bg-gradient-to-r from-[#097969] to-[#AFE1AF] p-4 rounded-xl mr-4">
-                      <IconComponent className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-gray-900">{service.title}</h3>
-                  </div>
-                  <p className="text-gray-600 leading-relaxed mb-6">{service.description}</p>
-                  <ul className="space-y-2">
+                <ServiceCard key={index} delay={`${index * 0.2}s`}>
+                  <ServiceHeader>
+                    <IconWrapper className="service-icon">
+                      <IconComponent size={32} color="white" />
+                    </IconWrapper>
+                    <ServiceTitle>{service.title}</ServiceTitle>
+                  </ServiceHeader>
+                  
+                  <ServiceDescription>{service.description}</ServiceDescription>
+                  
+                  <FeaturesList className="service-features">
                     {service.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-center">
-                        <CheckCircle className="w-4 h-4 text-green-600 mr-3 flex-shrink-0" />
-                        <span className="text-gray-700 text-sm">{feature}</span>
-                      </li>
+                      <FeatureItem key={featureIndex}>
+                        <CheckCircle className="check-icon" size={16} />
+                        <span>{feature}</span>
+                      </FeatureItem>
                     ))}
-                  </ul>
-                </div>
+                  </FeaturesList>
+                </ServiceCard>
               );
             })}
-          </div>
-        </div>
-      </section>
+          </ServicesGrid>
+        </Container>
+      </ServicesSection>
 
       {/* Team Section */}
       <section className="py-20 px-6 lg:px-8" style={{ backgroundColor: '#FAF9F6' }}>

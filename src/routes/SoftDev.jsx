@@ -3,10 +3,12 @@ import { Navbar } from '../Navbar.jsx';
 import { TekarshFooter } from '../components/TekarshFooter.jsx';
 import { useNavigate } from 'react-router-dom';
 import {
-  Globe, Cloud, Zap, Shield, BarChart, Cpu, Settings, CheckCircle,
-  ArrowRight, Code, Smartphone, Database, Layers, Monitor,
-  Users, Clock, Award, Target, Lightbulb, Rocket
+  Globe, Cloud, Settings, CheckCircle,
+  ArrowRight, Code, Smartphone, Database, Layers,
+  Users, Clock, Award, Target, Lightbulb, Rocket, Shield
 } from 'lucide-react';
+
+
 
 export const SoftDev = () => {
   const navigate = useNavigate();

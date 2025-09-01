@@ -117,7 +117,7 @@ export const Navbar = ({ onMenuClick }) => {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full h-[85px] z-50 bg-neutral-100 shadow-md">
+    <header className="fixed top-0 left-0 w-full h-[85px] z-50 bg-white/20 backdrop-blur-md border-b border-white/20 shadow-lg shadow-black/5">
       <div className="max-w-[1600px] mx-auto relative flex items-center h-full px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <img
@@ -146,7 +146,7 @@ export const Navbar = ({ onMenuClick }) => {
 
                 {/* Desktop Dropdown Menu for Services */}
                 {item.label === "Services" && isDropdownOpen && (
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-64 bg-stone-50 rounded-xl shadow-xl border border-lime-200 overflow-hidden z-50 backdrop-blur-sm">
+                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden z-50">
                     <div className="py-3">
                       {serviceItems.map((service, serviceIndex) => {
                         const IconComponent = service.icon;
@@ -154,9 +154,9 @@ export const Navbar = ({ onMenuClick }) => {
                           <button
                             key={serviceIndex}
                             onClick={() => handleServiceClick(service)}
-                            className="w-full flex items-center gap-4 px-5 py-3 hover:bg-stone-100 transition-all duration-200 text-left group min-h-[44px]"
+                            className="w-full flex items-center gap-4 px-5 py-3 hover:bg-gray-50 transition-all duration-200 text-left group min-h-[44px]"
                           >
-                            <div className={`p-2 rounded-lg bg-white shadow-sm group-hover:shadow-md transition-all duration-200`}>
+                            <div className={`p-2 rounded-lg bg-gray-100 shadow-sm group-hover:shadow-md group-hover:bg-gray-200 transition-all duration-200`}>
                               <IconComponent className={`w-5 h-5 ${service.color}`} />
                             </div>
                             <span className="font-medium text-gray-700 text-base group-hover:text-gray-900 transition-colors">
@@ -177,7 +177,7 @@ export const Navbar = ({ onMenuClick }) => {
         <div className="hidden lg:block ml-auto">
           <button
             onClick={() => navigate('/contacts')}
-            className="bg-gradient-to-r from-[#AFE1AF] to-[#50C878] hover:from-[#9DD99D] hover:to-[#45B56D] text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 min-h-[44px]"
+            className="bg-gradient-to-r from-[#097969]/80 to-[#AFE1AF]/80 backdrop-blur-sm hover:from-[#097969]/90 hover:to-[#AFE1AF]/90 text-white font-semibold px-6 py-3 rounded-lg border border-white/20 shadow-lg transition-all duration-300 transform hover:scale-105 min-h-[44px]"
           >
             Contact Us
           </button>
@@ -185,7 +185,7 @@ export const Navbar = ({ onMenuClick }) => {
 
         {/* Mobile Menu Button */}
         <button
-          className="lg:hidden ml-auto p-2 rounded-lg hover:bg-neutral-400 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+          className="lg:hidden ml-auto p-2 rounded-lg hover:bg-white/10 backdrop-blur-sm border border-white/20 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"
         >
@@ -201,7 +201,7 @@ export const Navbar = ({ onMenuClick }) => {
       {isMobileMenuOpen && (
         <div
           ref={mobileMenuRef}
-          className="lg:hidden absolute top-full left-0 w-full bg-neutral-300 border-t border-neutral-400 shadow-lg"
+          className="lg:hidden absolute top-full left-0 w-full bg-white/10 backdrop-blur-xl border-t border-white/20 shadow-2xl"
         >
           <nav className="py-4">
             <ul className="space-y-2">
@@ -210,7 +210,7 @@ export const Navbar = ({ onMenuClick }) => {
                   {item.label === "Services" ? (
                     <div>
                       <button
-                        className={`w-full flex items-center justify-between px-6 py-3 text-left transition min-h-[44px] hover:bg-neutral-400 font-medium ${item.isActive ? 'text-[#249d58]' : 'text-black'
+                        className={`w-full flex items-center justify-between px-6 py-3 text-left transition min-h-[44px] hover:bg-white/10 font-medium ${item.isActive ? 'text-[#249d58]' : 'text-gray-800'
                           }`}
                         onClick={() => setIsMobileDropdownOpen(!isMobileDropdownOpen)}
                       >
@@ -221,19 +221,19 @@ export const Navbar = ({ onMenuClick }) => {
 
                       {/* Mobile Services Submenu */}
                       {isMobileDropdownOpen && (
-                        <div className="bg-neutral-200 border-t border-neutral-400">
+                        <div className="bg-white/5 backdrop-blur-sm border-t border-white/20">
                           {serviceItems.map((service, serviceIndex) => {
                             const IconComponent = service.icon;
                             return (
                               <button
                                 key={serviceIndex}
                                 onClick={() => handleServiceClick(service)}
-                                className="w-full flex items-center gap-4 px-8 py-3 hover:bg-neutral-300 transition-all duration-200 text-left min-h-[44px]"
+                                className="w-full flex items-center gap-4 px-8 py-3 hover:bg-white/10 transition-all duration-200 text-left min-h-[44px]"
                               >
-                                <div className={`p-2 rounded-lg bg-white shadow-sm`}>
+                                <div className={`p-2 rounded-lg bg-white/20 backdrop-blur-sm shadow-sm`}>
                                   <IconComponent className={`w-4 h-4 ${service.color}`} />
                                 </div>
-                                <span className="font-medium text-gray-700 text-base">
+                                <span className="font-medium text-gray-800 text-base">
                                   {service.label}
                                 </span>
                               </button>
@@ -244,7 +244,7 @@ export const Navbar = ({ onMenuClick }) => {
                     </div>
                   ) : (
                     <button
-                      className={`w-full text-left px-6 py-3 transition min-h-[44px] hover:bg-neutral-400 font-medium ${item.isActive ? 'text-[#249d58]' : 'text-black'
+                      className={`w-full text-left px-6 py-3 transition min-h-[44px] hover:bg-white/10 font-medium ${item.isActive ? 'text-[#249d58]' : 'text-gray-800'
                         }`}
                       onClick={() => handleClick(item.label)}
                     >
@@ -256,13 +256,13 @@ export const Navbar = ({ onMenuClick }) => {
             </ul>
 
             {/* Contact Us Button - Mobile */}
-            <div className="px-6 py-4 border-t border-neutral-400">
+            <div className="px-6 py-4 border-t border-white/20">
               <button
                 onClick={() => {
                   navigate('/contacts');
                   setIsMobileMenuOpen(false);
                 }}
-                className="w-full bg-gradient-to-r from-[#AFE1AF] to-[#50C878] hover:from-[#9DD99D] hover:to-[#45B56D] text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 min-h-[44px]"
+                className="w-full bg-gradient-to-r from-[#097969]/80 to-[#AFE1AF]/80 backdrop-blur-sm hover:from-[#097969]/90 hover:to-[#AFE1AF]/90 text-white font-semibold px-6 py-3 rounded-lg border border-white/20 shadow-lg transition-all duration-300 min-h-[44px]"
               >
                 Contact Us
               </button>
